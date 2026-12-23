@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101923">
+  <meta name="description" content="اختبار تفاعلي تدريبي في مقرر أساسيات ريادة الأعمال (رياد 101) من المؤسسة العامة للتدريب التقني والمهني.">
+  <title>رِيادة | اختبار العقلية الريادية</title>
+  <style>
+    :root{
+      --bg:#0c141d;--panel:#121f2b;--panel2:#172735;--line:rgba(227,239,242,.11);
+      --text:#f1f5f2;--muted:#a6b4bb;--lime:#d4f36b;--lime2:#b4d84b;
+      --orange:#ff805f;--blue:#8ccbd1;--good:#a8e4b2;--bad:#ff9b8b;
+      --radius:24px;--shadow:0 24px 80px rgba(0,0,0,.28)
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.65;min-height:100vh;overflow-x:hidden}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:radial-gradient(ellipse at 83% 5%,rgba(212,243,107,.09),transparent 28%),radial-gradient(ellipse at 4% 82%,rgba(140,203,209,.09),transparent 27%),linear-gradient(145deg,#0b131b 0%,#101b26 55%,#0b151d 100%)}
+    button,input{font:inherit}button{cursor:pointer}
+    .shell{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit}
+    .brand-mark{width:42px;height:42px;border-radius:14px;background:var(--lime);color:#111a1e;display:grid;place-items:center;font-weight:1000;font-size:22px;box-shadow:0 8px 24px rgba(212,243,107,.16)}
+    .brand-name{font-weight:900;letter-spacing:.2px;font-size:18px}.brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.7px;display:block;line-height:1.3}
+    .top-meta{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:12px}
+    .top-pill{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:7px 12px;border-radius:999px}
+    .dot{width:7px;height:7px;border-radius:50%;background:var(--lime);display:inline-block;margin-left:6px}
+    .hero{padding:76px 0 54px;display:grid;grid-template-columns:1.12fr .88fr;gap:64px;align-items:center;min-height:620px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:12px;font-weight:800;letter-spacing:.3px;background:rgba(212,243,107,.075);border:1px solid rgba(212,243,107,.2);padding:8px 13px;border-radius:999px}
+    h1{font-size:clamp(42px,6vw,70px);line-height:1.12;letter-spacing:-2px;margin:24px 0 18px;font-weight:950}
+    h1 em{font-style:normal;color:var(--lime);display:block}
+    .hero-copy{color:#b8c4c9;max-width:570px;font-size:17px;line-height:2;margin:0 0 26px}
+    .meta-line{display:flex;flex-wrap:wrap;gap:18px;color:var(--muted);font-size:12px;margin:24px 0 28px}
+    .meta-line span{display:flex;align-items:center;gap:7px}.meta-icon{color:var(--lime);font-size:15px}
+    .start-card{background:linear-gradient(155deg,rgba(27,43,55,.94),rgba(17,29,40,.96));border:1px solid rgba(212,243,107,.17);border-radius:30px;padding:28px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .start-card:before{content:"";position:absolute;width:210px;height:210px;border:1px solid rgba(212,243,107,.12);border-radius:50%;left:-104px;top:-102px;box-shadow:0 0 0 25px rgba(212,243,107,.025),0 0 0 55px rgba(212,243,107,.02)}
+    .card-head{display:flex;align-items:center;justify-content:space-between;position:relative}.card-head small{color:var(--muted);font-size:11px}.level{font-size:11px;color:var(--lime);border:1px solid rgba(212,243,107,.24);padding:5px 10px;border-radius:99px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px 0 25px;position:relative}
+    .stat{padding:15px 10px;background:rgba(255,255,255,.035);border:1px solid var(--line);border-radius:17px;text-align:center}
+    .stat strong{display:block;font-size:25px;color:var(--lime);font-weight:900;line-height:1.35}.stat span{font-size:11px;color:var(--muted)}
+    .field-label{font-size:12px;color:#c5d0d3;display:block;margin-bottom:8px}.name-input{width:100%;padding:14px 15px;color:var(--text);border:1px solid rgba(255,255,255,.15);background:rgba(7,14,20,.42);border-radius:14px;outline:none;transition:.2s}.name-input:focus{border-color:var(--lime);box-shadow:0 0 0 3px rgba(212,243,107,.09)}
+    .primary{border:0;background:var(--lime);color:#111a1e;border-radius:14px;padding:14px 20px;font-weight:900;transition:.18s;box-shadow:0 9px 24px rgba(212,243,107,.14)}.primary:hover{transform:translateY(-2px);background:#e0ff87}.primary:active{transform:translateY(0)}
+    .start-btn{width:100%;margin-top:15px;font-size:15px}.subnote{font-size:10px;color:#8999a2;text-align:center;margin:13px 0 0}
+    .visual{position:relative;min-height:440px;display:grid;place-items:center}
+    .orbit{width:min(390px,90%);aspect-ratio:1;border:1px solid rgba(212,243,107,.2);border-radius:50%;position:absolute;transform:rotate(-18deg)}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(140,203,209,.2);border-radius:50%;inset:28px;transform:rotate(50deg) scaleX(.6)}.orbit:after{inset:60px;transform:rotate(-45deg) scaleX(1.4)}
+    .visual-core{width:230px;height:270px;position:relative;background:linear-gradient(150deg,#233c42,#172934);border:1px solid rgba(212,243,107,.28);border-radius:28px;box-shadow:0 30px 90px rgba(0,0,0,.38);display:flex;flex-direction:column;align-items:center;justify-content:center;transform:rotate(5deg)}
+    .core-symbol{font-size:74px;line-height:1;color:var(--lime);font-weight:900;text-shadow:0 10px 40px rgba(212,243,107,.2)}.core-title{font-size:17px;font-weight:900;margin-top:18px}.core-sub{color:var(--muted);font-size:11px;letter-spacing:1.5px;margin-top:5px}
+    .float-tag{position:absolute;background:#192b36;border:1px solid rgba(255,255,255,.12);padding:11px 14px;border-radius:13px;box-shadow:0 15px 30px rgba(0,0,0,.22);font-size:11px;color:#d9e4df}.float-tag b{color:var(--lime);font-size:13px}.tag-a{top:22%;right:2%}.tag-b{bottom:18%;left:0}.tag-c{top:10%;left:10%;color:var(--lime)}
+    .section-note{border-top:1px solid var(--line);padding:26px 0 36px;display:flex;justify-content:space-between;gap:20px;color:#81929c;font-size:11px}.section-note strong{color:#b9c5c8}
+    .hidden{display:none!important}
+    /* exam */
+    .exam-wrap{padding:34px 0 70px}.exam-top{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:20px}.exam-title small{color:var(--lime);font-size:11px;font-weight:800}.exam-title h2{font-size:23px;margin:4px 0 0}.timer{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:9px 14px;display:flex;align-items:center;gap:10px;font-weight:900;font-variant-numeric:tabular-nums}.timer.warn{border-color:rgba(255,128,95,.6);color:#ffb19b}
+    .progress{height:7px;background:#1b2a35;border-radius:99px;overflow:hidden;margin-bottom:22px}.progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--lime2),var(--lime));border-radius:99px;transition:width .3s}
+    .exam-grid{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+    .question-card,.side-card{background:linear-gradient(155deg,#142430,#111e29);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+    .question-card{padding:30px;min-height:540px;display:flex;flex-direction:column}
+    .q-kicker{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:12px}.unit-label{color:var(--lime);background:rgba(212,243,107,.08);border:1px solid rgba(212,243,107,.18);padding:6px 10px;border-radius:99px;font-size:11px;font-weight:800}
+    .q-number{font-size:12px;color:var(--muted);margin-top:31px}.q-number b{font-size:26px;color:var(--text);margin-left:5px}.question-text{font-size:clamp(20px,2.2vw,26px);line-height:1.75;font-weight:850;margin:12px 0 25px;max-width:830px}
+    .answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}.answer{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.025);color:#d9e3e2;border-radius:15px;padding:15px;text-align:right;display:flex;gap:12px;align-items:flex-start;min-height:72px;transition:.16s}.answer:hover{border-color:rgba(212,243,107,.48);background:rgba(212,243,107,.045);transform:translateY(-1px)}.answer.selected{border-color:var(--lime);background:rgba(212,243,107,.105);color:#fff;box-shadow:inset 0 0 0 1px rgba(212,243,107,.15)}
+    .choice-key{width:27px;height:27px;flex:0 0 27px;border-radius:9px;background:#213441;color:#c4d1d2;display:grid;place-items:center;font-size:11px;font-weight:900}.answer.selected .choice-key{background:var(--lime);color:#111a1e}.answer-text{font-size:14px;line-height:1.6}
+    .q-footer{margin-top:auto;padding-top:30px;display:flex;align-items:center;justify-content:space-between;gap:12px}.footer-right{display:flex;gap:9px}.secondary{border:1px solid var(--line);background:rgba(255,255,255,.035);color:#d7e1e0;border-radius:13px;padding:11px 16px;font-weight:700}.secondary:hover{background:rgba(255,255,255,.08)}.secondary:disabled{opacity:.35;cursor:not-allowed}.next-btn{min-width:130px}
+    .side-card{padding:21px;position:sticky;top:20px}.side-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.side-head b{font-size:13px}.side-head span{font-size:11px;color:var(--muted)}
+    .q-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.q-jump{border:1px solid var(--line);background:rgba(255,255,255,.025);color:#aab8bd;border-radius:10px;aspect-ratio:1;display:grid;place-items:center;font-weight:800;font-size:12px}.q-jump.current{border-color:var(--lime);color:var(--lime);background:rgba(212,243,107,.1)}.q-jump.done{background:#253a38;border-color:rgba(168,228,178,.3);color:var(--good)}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0 0;color:var(--muted);font-size:10px}.legend i{width:7px;height:7px;display:inline-block;border-radius:50%;margin-left:4px}.side-divider{height:1px;background:var(--line);margin:19px 0}.side-tip{padding:14px;border-radius:14px;background:rgba(140,203,209,.07);border:1px solid rgba(140,203,209,.14);color:#a9c4c7;font-size:11px;line-height:1.8}.side-tip b{display:block;color:var(--blue);margin-bottom:4px}
+    /* result */
+    .result-wrap{padding:50px 0 80px}.result-hero{display:grid;grid-template-columns:1fr 230px;gap:30px;align-items:center;background:linear-gradient(140deg,#172a34,#111e29);border:1px solid rgba(212,243,107,.18);border-radius:28px;padding:34px;box-shadow:var(--shadow)}.result-kicker{color:var(--lime);font-weight:800;font-size:12px}.result-hero h2{font-size:clamp(27px,4vw,42px);margin:10px 0}.result-desc{color:var(--muted);max-width:620px}.score-ring{width:190px;height:190px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--lime) var(--score),#263640 0);position:relative;margin:auto}.score-ring:before{content:"";position:absolute;inset:11px;border-radius:50%;background:#14232e}.score-inside{position:relative;text-align:center}.score-inside strong{font-size:48px;display:block;line-height:1.1}.score-inside span{color:var(--muted);font-size:11px}
+    .result-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0 26px}.result-stat{border:1px solid var(--line);background:rgba(255,255,255,.025);padding:17px;border-radius:16px}.result-stat strong{font-size:22px;display:block}.result-stat span{color:var(--muted);font-size:11px}.result-section-title{font-size:18px;margin:28px 0 13px}.unit-results{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.unit-result{border:1px solid var(--line);background:var(--panel);padding:14px;border-radius:14px}.unit-result span{font-size:10px;color:var(--muted);display:block}.unit-result strong{font-size:20px}.review-list{display:grid;gap:10px}.review{border:1px solid var(--line);background:var(--panel);border-radius:16px;padding:17px}.review-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}.review h4{margin:0;font-size:14px;line-height:1.7}.review-tag{font-size:10px;border-radius:99px;padding:4px 8px;white-space:nowrap}.review-tag.correct{color:var(--good);background:rgba(168,228,178,.1)}.review-tag.wrong{color:var(--bad);background:rgba(255,128,95,.1)}.review p{font-size:12px;color:var(--muted);margin:10px 0 0}.review p b{color:#dce7e2}.result-actions{display:flex;gap:10px;flex-wrap:wrap;margin:26px 0}.source-card{margin-top:30px;border:1px solid var(--line);background:rgba(255,255,255,.025);border-radius:16px;padding:18px;color:var(--muted);font-size:11px;line-height:1.9}.source-card a{color:var(--lime)}
+    .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,20px);opacity:0;background:#e3f5ad;color:#152018;padding:11px 17px;border-radius:12px;font-size:12px;font-weight:900;box-shadow:0 15px 35px rgba(0,0,0,.3);pointer-events:none;transition:.2s;z-index:20}.toast.show{opacity:1;transform:translate(-50%,0)}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.68);display:grid;place-items:center;padding:20px;z-index:30}.modal{width:min(420px,100%);background:#172833;border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.modal h3{margin:0 0 8px;font-size:21px}.modal p{color:var(--muted);font-size:13px}.modal-actions{display:flex;gap:9px;margin-top:20px}.modal-actions>*{flex:1}
+    footer{border-top:1px solid var(--line);padding:22px 0 30px;color:#788993;font-size:10px;display:flex;justify-content:space-between;gap:20px}
+    @media(max-width:850px){.hero{grid-template-columns:1fr;gap:18px;padding-top:50px}.visual{min-height:340px;order:-1}.visual-core{width:190px;height:220px}.core-symbol{font-size:60px}.orbit{width:300px}.tag-a{right:8%}.tag-b{left:6%}.tag-c{left:16%}.hero-copy{max-width:100%}.exam-grid{grid-template-columns:1fr}.side-card{position:static;order:2}.q-grid{grid-template-columns:repeat(8,1fr)}.question-card{min-height:unset}.result-hero{grid-template-columns:1fr 180px}.score-ring{width:160px;height:160px}.unit-results{grid-template-columns:repeat(2,1fr)}}
+    @media(max-width:560px){.shell{width:min(100% - 26px,1160px)}.topbar{height:68px}.top-meta .top-pill:first-child{display:none}.brand-mark{width:37px;height:37px}.brand-name{font-size:16px}.hero{padding:38px 0 30px;min-height:0}.visual{min-height:270px}.visual-core{width:160px;height:185px}.core-symbol{font-size:51px}.core-title{font-size:14px}.orbit{width:245px}.float-tag{font-size:9px;padding:8px 10px}.tag-a{top:17%;right:0}.tag-b{bottom:12%;left:0}.tag-c{top:7%;left:8%}h1{font-size:43px;letter-spacing:-1.4px}.hero-copy{font-size:14px}.start-card{padding:20px;border-radius:22px}.stats{gap:7px}.stat{padding:12px 5px}.stat strong{font-size:21px}.stat span{font-size:9px}.section-note,footer{flex-direction:column;gap:7px}.exam-wrap{padding-top:22px}.exam-top{align-items:flex-start}.exam-title h2{font-size:18px}.timer{font-size:12px;padding:8px 10px}.question-card{padding:19px;border-radius:19px}.q-number{margin-top:22px}.question-text{font-size:19px;margin-bottom:20px}.answers{grid-template-columns:1fr;gap:9px}.answer{min-height:unset;padding:12px}.q-footer{padding-top:22px}.footer-right{gap:6px}.secondary,.primary{padding:10px 12px;font-size:12px}.next-btn{min-width:105px}.q-grid{grid-template-columns:repeat(6,1fr)}.side-card{padding:16px}.result-wrap{padding-top:25px}.result-hero{grid-template-columns:1fr;padding:23px;text-align:center}.result-desc{margin:auto}.score-ring{grid-row:1;width:150px;height:150px}.result-hero h2{font-size:28px}.result-stats{gap:7px}.result-stat{padding:12px 8px}.result-stat strong{font-size:18px}.result-stat span{font-size:9px}.unit-results{gap:7px}.unit-result{padding:11px}.review{padding:13px}.review h4{font-size:12px}.review p{font-size:11px}}
+    @media print{body{background:#fff;color:#111}.topbar,.result-actions,.source-card,footer,.toast{display:none!important}.result-wrap{padding:0}.result-hero,.result-stat,.unit-result,.review{background:#fff;color:#111;box-shadow:none;border:1px solid #ccc;break-inside:avoid}.result-desc,.result-stat span,.unit-result span,.review p{color:#444}.score-ring:before{background:#fff}.score-inside span{color:#444}.result-section-title{color:#111}.result-hero{grid-template-columns:1fr 180px}}
+  </style>
+</head>
+<body>
+  <header class="topbar shell">
+    <a class="brand" href="#" aria-label="الرئيسية"><span class="brand-mark">ر</span><span><span class="brand-name">رِيادة</span><span class="brand-sub">ENTREPRENEURIAL MINDSET</span></span></a>
+    <div class="top-meta"><span class="top-pill"><i class="dot"></i>اختبار تدريبي</span><span class="top-pill">رياد 101 · إصدار 2026</span></div>
+  </header>
+
+  <main id="landing" class="shell">
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><span>✦</span> تحدّي العقلية الريادية</span>
+        <h1>عندك فكرة؟ <em>أثبت أنك رائد.</em></h1>
+        <p class="hero-copy">مو اختبار حفظ وبس. 24 سؤالًا تختبر فهمك لريادة الأعمال، من اكتشاف الفرصة وبناء الفكرة إلى تصميم نموذج العمل وإقناع الجمهور.</p>
+        <div class="meta-line"><span><b class="meta-icon">◈</b> مبني على مقرر المؤسسة</span><span><b class="meta-icon">◷</b> وقت محدد</span><span><b class="meta-icon">⌁</b> تصحيح وشرح فوري بعد التسليم</span></div>
+        <div style="color:#81939b;font-size:11px;max-width:520px">اختبار تدريبي مستقل، وليس اختبارًا رسميًا صادرًا عن المؤسسة العامة للتدريب التقني والمهني.</div>
+      </div>
+      <div class="visual" aria-hidden="true">
+        <div class="orbit"></div><div class="visual-core"><div class="core-symbol">↗</div><div class="core-title">فكّر. اختبر. انطلق.</div><div class="core-sub">IDEA TO IMPACT</div></div>
+        <div class="float-tag tag-a"><b>08</b> وحدات تدريبية</div><div class="float-tag tag-b"><b>100</b> درجة ممكنة</div><div class="float-tag tag-c">● مستوى تحدّي</div>
+      </div>
+    </section>
+    <section class="start-card">
+      <div class="card-head"><strong>جاهز تبدأ؟</strong><span class="level">المستوى: متوسط – متقدم</span><small>نسخة 1.0</small></div>
+      <div class="stats"><div class="stat"><strong>24</strong><span>سؤالًا</span></div><div class="stat"><strong>08</strong><span>وحدات</span></div><div class="stat"><strong>18</strong><span>دقيقة</span></div></div>
+      <label class="field-label" for="playerName">اسمك في النتيجة <span style="color:#788993">(اختياري)</span></label>
+      <input id="playerName" class="name-input" maxlength="24" placeholder="اكتب اسمك أو لقبك..." autocomplete="off">
+      <button id="startBtn" class="primary start-btn">ابدأ الاختبار <span aria-hidden="true">←</span></button>
+      <button id="inviteBtn" class="secondary" style="width:100%;margin-top:9px">شارك التحدّي مع أصحابك ↗</button>
+      <p class="subnote">تُعالج إجاباتك داخل المتصفح فقط. لا يوجد تسجيل دخول أو إرسال بيانات إلى خادم.</p>
+    </section>
+    <div class="section-note"><span><strong>المحتوى:</strong> ثماني وحدات من مقرر أساسيات ريادة الأعمال – رياد 101.</span><span>مصدر المحتوى موضح في نهاية صفحة النتيجة.</span></div>
+  </main>
+
+  <main id="exam" class="shell exam-wrap hidden">
+    <div class="exam-top"><div class="exam-title"><small>اختبار رِيادة / التقييم النهائي</small><h2 id="examGreeting">شد حيلك.</h2></div><div class="timer" id="timer"><span>◷</span><span id="timeText">18:00</span></div></div>
+    <div class="progress"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="exam-grid">
+      <section class="question-card">
+        <div class="q-kicker"><span class="unit-label" id="unitLabel">الوحدة الأولى</span><span id="answeredCount">0 من 24 تمت الإجابة</span></div>
+        <div class="q-number"><b id="qNum">01</b> / 24</div>
+        <h3 class="question-text" id="questionText"></h3>
+        <div class="answers" id="answers"></div>
+        <div class="q-footer"><button class="secondary" id="prevBtn">السابق</button><div class="footer-right"><button class="secondary" id="clearBtn">إلغاء التحديد</button><button class="primary next-btn" id="nextBtn">التالي ←</button></div></div>
+      </section>
+      <aside class="side-card"><div class="side-head"><b>خريطة الأسئلة</b><span id="sideDone">0 / 24</span></div><div class="q-grid" id="qGrid"></div><div class="legend"><span><i style="background:var(--lime)"></i>السؤال الحالي</span><span><i style="background:var(--good)"></i>تمت الإجابة</span></div><div class="side-divider"></div><div class="side-tip"><b>تذكير سريع</b>اختر أفضل إجابة واحدة. لا تظهر لك صحة الإجابة إلا بعد تسليم الاختبار حتى تكون النتيجة عادلة.</div><button class="secondary" id="submitBtn" style="width:100%;margin-top:15px;border-color:rgba(212,243,107,.32);color:var(--lime)">تسليم الاختبار ✓</button></aside>
+    </div>
+  </main>
+
+  <main id="results" class="shell result-wrap hidden">
+    <section class="result-hero"><div><span class="result-kicker">اكتمل التحدّي · تقرير الأداء</span><h2 id="resultTitle">نتيجتك جاهزة.</h2><p id="resultDesc" class="result-desc"></p></div><div class="score-ring" id="scoreRing"><div class="score-inside"><strong id="scoreNumber">0</strong><span>من 100</span></div></div></section>
+    <div class="result-stats"><div class="result-stat"><strong id="correctStat">0 / 24</strong><span>إجابات صحيحة</span></div><div class="result-stat"><strong id="timeStat">00:00</strong><span>الوقت المستغرق</span></div><div class="result-stat"><strong id="gradeStat">—</strong><span>التقدير</span></div></div>
+    <h3 class="result-section-title">أداؤك حسب الوحدات</h3><div class="unit-results" id="unitResults"></div>
+    <h3 class="result-section-title">مراجعة الإجابات</h3><div class="review-list" id="reviewList"></div>
+    <div class="result-actions"><button id="shareBtn" class="primary">شارك نتيجتك ↗</button><button id="printBtn" class="secondary">طباعة النتيجة / PDF</button><button id="retryBtn" class="secondary">إعادة الاختبار</button></div>
+    <div class="source-card"><b style="color:#d4f36b">مصدر المحتوى والتحقق</b><br>تم إعداد الأسئلة ومراجعة مفاتيح الإجابة بالرجوع إلى مقرر «أساسيات ريادة الأعمال» (رياد 101)، المؤسسة العامة للتدريب التقني والمهني، الإدارة العامة للمناهج، الإصدار الأول 2026. الأسئلة مصاغة للاختبار التدريبي وليست منقولة على أنها اختبار رسمي.<br><a href="https://tvtc.gov.sa/ar/Departments/tvtcdepartments/cdd/DocLib1/الدبلوم/ريادة%20الأعمال/أساسيات%20ريادة%20الأعمال.pdf" target="_blank" rel="noopener">فتح الحقيبة التدريبية الرسمية ↗</a></div>
+  </main>
+
+  <footer class="shell"><span>رِيادة · اختبار معرفي تدريبي</span><span>صُمّم ليعمل على الجوال والكمبيوتر</span></footer>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="modal-backdrop hidden" id="confirmModal"><div class="modal"><h3>تبي تسلّم الاختبار؟</h3><p id="confirmText">باقي أسئلة بدون إجابة. بعد التسليم ما تقدر تغيّر إجاباتك.</p><div class="modal-actions"><button class="secondary" id="cancelSubmit">أكمل الحل</button><button class="primary" id="confirmSubmit">سلّم الآن</button></div></div></div>
+
+<script>
+(() => {
+  'use strict';
+  const units = [
+    'مفهوم ريادة الأعمال وتطورها','النظام البيئي لريادة الأعمال','الشخصية الريادية','الإبداع والابتكار','الأفكار الريادية','تصميم نموذج الأعمال','مهارات عرض المشروعات الريادية','إعداد وتقديم تقرير وعرض لنموذج الأعمال'
+  ];
+  const bank = [
+    {u:0,q:'بحسب تعريف المقرر، ما العناصر الثلاثة التي تميّز ريادة الأعمال؟',a:['قيمة اقتصادية مضافة، وإبداع، ومخاطرة مدروسة','رأس مال كبير، وعدد موظفين مرتفع، ومقر مستقل','تقليد نموذج ناجح، وتقليل التكاليف، وتجنب المخاطر','تسويق مكثف، وانتشار جغرافي، وتوظيف سريع'],c:0,e:'المقرر يعرّف ريادة الأعمال بإنشاء مشروع ذي قيمة اقتصادية مضافة، يتسم بالإبداع ويتصف بالمخاطرة المدروسة.',p:'9'},
+    {u:0,q:'أي مجموعة تمثل عناصر ريادة الأعمال الأربعة كما وردت في الوحدة الأولى؟',a:['الفكرة، التمويل، التسويق، المبيعات','رائد الأعمال، المنظمة، الفرصة، الموارد','العميل، المنتج، السعر، الترويج','المنافسون، الموردون، الموظفون، الأرباح'],c:1,e:'عناصر ريادة الأعمال هي: رائد الأعمال، والمنظمة، والفرصة، والموارد.',p:'16'},
+    {u:0,q:'أي عبارة أدق في التمييز بين ريادة الأعمال والمنشآت الصغيرة؟',a:['كل منشأة صغيرة تُعد مشروعًا رياديًا تلقائيًا','ريادة الأعمال ترتبط بالإبداع والقيمة المضافة والمخاطرة المدروسة؛ وحجم المشروع وحده لا يكفي للحكم','التمييز بينهما يعتمد فقط على عدد الموظفين','المشروع الصغير لا يحتاج إلى ابتكار في أي حالة'],c:1,e:'المقرر يناقش التمايز بين ريادة الأعمال والمشروعات الصغيرة، ويجعل الإبداع والمخاطرة والقيمة المضافة من خصائص ريادة الأعمال؛ لذلك لا يكفي صغر حجم المشروع للحكم عليه.',p:'9، 22'},
+    {u:1,q:'أي خيار يجمع العوامل الستة لمنظومة ريادة الأعمال في المقرر؟',a:['السوق الواعدة، رأس المال البشري، الجهات الداعمة، السياسات الحكومية، المؤسسات المالية، الثقافة المجتمعية','العملاء، المنافسون، الموردون، التقنية، التسويق، المبيعات','التمويل، الضرائب، الصادرات، الواردات، الرواتب، الإعلانات','الفكرة، المنتج، السعر، المكان، الترويج، التوظيف'],c:0,e:'الوحدة الثانية تعرض ستة عوامل: السوق الواعدة، رأس المال البشري، الجهات الداعمة، السياسات الحكومية، المؤسسات المالية، والثقافة المجتمعية.',p:'28–31'},
+    {u:1,q:'كيف تسهم السياسات الحكومية في دعم منظومة ريادة الأعمال؟',a:['تمنع دخول المنافسين إلى السوق','تستبدل دراسة السوق بالدعم المالي','تضمن نجاح كل مشروع دون مخاطر','تهيئ البيئة بالتنظيمات والحوافز وتخفيف العوائق القانونية والتنظيمية'],c:3,e:'المقرر يوضح أن القوانين والتنظيمات والحوافز والتعامل مع العوائق تهيّئ بيئة أكثر استدامة لممارسة الأعمال.',p:'31'},
+    {u:1,q:'مشروع ناشئ في بدايته يحتاج إلى احتضان وإرشاد وخدمات تساعده حتى ينضج. ما الجهة الأقرب لهذا الدور؟',a:['منافس تجاري','حاضنة أعمال','عميل مستهدف','مورد مواد خام'],c:1,e:'حاضنات الأعمال توفر احتياجات للمشروعات في أيامها الأولى وتستضيفها في مراحل التأسيس حتى تصل إلى النضج.',p:'166'},
+    {u:2,q:'رائد أعمال عرض فكرته على مختصين، واستمع لملاحظاتهم وعدّل خطته بدل رفض النقد. أي سمة ريادية يطبق؟',a:['الخوف من الفشل','العمل الفردي','تقبّل النقد','تجنب الأفكار الجديدة'],c:2,e:'تقبّل النقد إحدى السمات السبع الأساسية المذكورة في الوحدة الثالثة.',p:'60'},
+    {u:2,q:'واجهت صاحبة مشروع تعثرًا في أول تجربة، فحللت السبب وواصلت المحاولة بخطة محسّنة. ما السمة الأوضح؟',a:['المثابرة والإصرار','القدرة على الإقناع فقط','تجنب المخاطرة تمامًا','الاعتماد على الحظ'],c:0,e:'المثابرة والإصرار من السمات الأساسية لرائد الأعمال، وكذلك عدم الخوف من الفشل.',p:'60'},
+    {u:2,q:'أي مجموعة تتكون بالكامل من سمات رائد الأعمال المذكورة في المقرر؟',a:['ضمان النجاح، رفض النقد، تجنب التغيير','الثقة بالنفس، البحث عن أفكار جديدة، الشغف، تقبّل النقد','تجنب المخاطرة، الاعتماد على الآخرين، رفض التجربة','التركيز على الربح فقط، تجاهل العميل، تقليد المنافس'],c:1,e:'الوحدة تذكر سبع سمات، منها الثقة بالنفس، البحث عن الأفكار الجديدة، الحماس والشغف، تقبّل النقد، المثابرة، وعدم الخوف من الفشل، والقدرة على الإقناع.',p:'60'},
+    {u:3,q:'متدرب استطاع توليد عدد كبير من الأفكار في فترة زمنية محددة وبطرق مختلفة. ما القدرة الإبداعية التي يعبّر عنها ذلك؟',a:['الأصالة','الطلاقة','المرونة','المثابرة'],c:1,e:'الطلاقة هي القدرة على إنتاج عدد كبير من الأفكار في فترة زمنية محددة وبطرق مختلفة.',p:'166'},
+    {u:3,q:'ما الفرق الأدق بين الاختراع والابتكار وفق المصطلحات في الحقيبة؟',a:['الاختراع تسويق منتج، والابتكار تسجيل علامة','لا يوجد فرق بين المصطلحين','الاختراع فكرة جديدة لحل مشكلة، والابتكار تحويل فكرة أو طريقة إلى سلعة أو خدمة تخلق قيمة للعميل','الابتكار يسبق أي فكرة، والاختراع يأتي بعد البيع'],c:2,e:'المقرر يميز الاختراع كفكرة جديدة لحل مشكلة، والابتكار كتحويل فكرة أو طريقة أو اختراع إلى سلعة أو خدمة تنشئ قيمة للعميل.',p:'83، 166'},
+    {u:3,q:'شركة حسّنت طريقة إنتاجها أو توصيل منتجاتها بشكل جوهري. ما نوع الابتكار الأقرب؟',a:['الابتكار الاجتماعي','ابتكار العمليات','ابتكار المنتجات','ابتكار نموذج الأعمال'],c:1,e:'ابتكار العمليات هو تنفيذ طريقة إنتاج أو توصيل جديدة أو مطوّرة بشكل جوهري.',p:'166'},
+    {u:4,q:'يريد فريق تحويل فكرة أولية إلى فرصة تجارية. ما التسلسل الصحيح للخطوات الأربع في المقرر؟',a:['توليد الفكرة، صياغة الفكرة، تقييم الفكرة، اختيار الفكرة','توليد الفكرة، تسويقها، تمويلها، توظيف الفريق','صياغة الفكرة، اختيار الفكرة، تجاهل التقييم، التنفيذ','تقييم الفكرة، إطلاقها، توليدها، صياغتها'],c:0,e:'الوحدة الخامسة تعرض أربع خطوات: توليد الفكرة، صياغة الفكرة، تقييم الفكرة، ثم اختيار الفكرة.',p:'102'},
+    {u:4,q:'في جلسة عصف ذهني، ما التصرف الأنسب بحسب وصف المقرر؟',a:['رفض الأفكار غير المألوفة فورًا','السماح لشخص واحد فقط بالتحدث','تقييم كل فكرة وانتقادها قبل تسجيلها','طرح أكبر عدد ممكن من الأفكار دون قيود مسبقة'],c:3,e:'العصف الذهني يشجع المشاركين على إطلاق الأفكار والمقترحات دون قيود أو شروط في مرحلة التوليد.',p:'100'},
+    {u:4,q:'اسم وشعار يميزان منتجات شركة عن منتجات الشركات الأخرى. أي نوع من الملكية الفكرية يحمي هذا التميّز؟',a:['براءة الاختراع','العلامة التجارية','حقوق النشر','الأسرار التجارية'],c:1,e:'العلامة التجارية علامة أو مؤشر يميز السلع أو الخدمات ويشير إلى مصدرها.',p:'167'},
+    {u:5,q:'في لوحة نموذج الأعمال، أين تكتب الشركة الطرق التي تصل بها إلى العملاء وتتواصل معهم؟',a:['هيكل التكاليف','الموارد الرئيسية','القنوات','الشراكات الرئيسية'],c:2,e:'القنوات تصف كيف تتواصل المنشأة مع شرائح عملائها وكيف تصل إليهم لتقديم القيمة المقترحة.',p:'167'},
+    {u:5,q:'شركة تحدد المبالغ التي تحصل عليها من كل شريحة من شرائح العملاء. أي عنصر من عناصر اللوحة تصف؟',a:['مصادر الإيرادات','العلاقات مع العملاء','الأنشطة الرئيسية','القيم المقترحة'],c:0,e:'مصادر الإيرادات هي المبالغ المالية التي تولدها المنشأة من شرائح عملائها.',p:'167'},
+    {u:5,q:'فريق يحدد أهم الأصول اللازمة لنجاح مشروعه، مثل المعدات والموارد التقنية والمعرفة الأساسية. ما العنصر المقصود؟',a:['شرائح العملاء','الموارد الرئيسية','القنوات','هيكل التكاليف'],c:1,e:'الموارد الرئيسية تصف أهم الأصول اللازمة لنجاح نموذج الأعمال التجاري.',p:'167'},
+    {u:6,q:'ما أول خطوة في تصميم وكتابة العرض التقديمي وفق تسلسل الوحدة السابعة؟',a:['اختيار المؤثرات البصرية','كتابة الخاتمة','تحديد الغرض من العرض','إضافة أكبر قدر من المعلومات'],c:2,e:'تحديد الغرض من العرض هو الخطوة الأولى لتجنب الإسهاب والتفرع، ويجب أن يكون الغرض واضحًا وقابلًا للقياس.',p:'139'},
+    {u:6,q:'قبل إعداد عرض لمستثمرين محتملين، ما الإجراء الذي يساعد على صياغة العرض بالطريقة المناسبة؟',a:['استخدام الشرائح نفسها لكل جمهور','فهم احتياجات الجمهور وتكييف المعلومات معها','الإكثار من المؤثرات حتى لا يملّ الحضور','تجنب الأسئلة والنقاش'],c:1,e:'من شروط العرض الناجح فهم احتياجات الجمهور، ثم اختيار المعلومات والأسلوب الملائمين له.',p:'138'},
+    {u:6,q:'ما المدة التي يوصي بها المقرر لحديث المصعد (Elevator Pitch)؟',a:['من 30 ثانية إلى دقيقتين كحد أقصى','من 5 إلى 10 دقائق','15 دقيقة على الأقل','30 دقيقة'],c:0,e:'النقطة الأساسية في حديث المصعد أن يكون سريعًا ومؤثرًا، من 30 ثانية إلى دقيقتين كحد أقصى.',p:'150'},
+    {u:7,q:'بحسب تعليمات تنفيذ مشروع الوحدة الثامنة، أي مجموعة تمثل عناصر أساسية في التقرير المكتوب؟',a:['الإعلانات، قائمة الأسعار، كشوف الرواتب، صور المتجر','صفحة العنوان، فهرس المحتويات، مقدمة، مكونات نموذج الأعمال التسعة، الخاتمة، المراجع','خطة التوظيف فقط، وقائمة الموردين','شرائح العرض فقط دون تقرير'],c:1,e:'التقرير يتضمن صفحة العنوان، فهرس المحتويات، مقدمة، المكونات التسعة، خريطة اللوحة، الخاتمة، والمراجع.',p:'163'},
+    {u:7,q:'ما الحد الأعلى لمدة العرض التقديمي لمشروع الوحدة الثامنة؟',a:['دقيقتان','خمس دقائق','عشر دقائق','عشرون دقيقة'],c:2,e:'تعليمات الوحدة الثامنة تنص على ألا تزيد مدة عرض نموذج الأعمال عن 10 دقائق. (وهذا مختلف عن حديث المصعد الذي لا يتجاوز دقيقتين).',p:'163'},
+    {u:7,q:'كيف تُقسّم درجة المشروع في طريقة التقييم الواردة في الوحدة الثامنة؟',a:['التقرير 20 درجة والعرض 30 درجة','التقرير 25 درجة والعرض 25 درجة','التقرير 40 درجة والعرض 10 درجات','التقرير 30 درجة والعرض 20 درجة'],c:3,e:'الدرجة الكلية 50: تقرير نموذج الأعمال 30 درجة، وعرض البوربوينت 20 درجة.',p:'164'}
+  ];
+
+  const $ = id => document.getElementById(id);
+  let order=[],answers={},current=0,timeLeft=18*60,timerId=null,startedAt=0,player='',finished=false;
+  const keys=['أ','ب','ج','د'];
+  function shuffle(arr){const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+  function toast(message){$('toast').textContent=message;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+  function start(){
+    player=$('playerName').value.trim();order=shuffle(bank.map((_,i)=>i));answers={};current=0;timeLeft=1080;finished=false;startedAt=Date.now();$('timeText').textContent='18:00';$('timer').classList.remove('warn');
+    $('landing').classList.add('hidden');$('results').classList.add('hidden');$('exam').classList.remove('hidden');$('examGreeting').textContent=player?`بالتوفيق يا ${player}.`:'شد حيلك، وركّز.';
+    renderQuestion();renderGrid();updateCounts();$('confirmModal').classList.add('hidden');
+    clearInterval(timerId);timerId=setInterval(tick,1000);window.scrollTo({top:0,behavior:'smooth'});
+  }
+  function tick(){if(finished)return;timeLeft--;const m=String(Math.floor(timeLeft/60)).padStart(2,'0'),s=String(timeLeft%60).padStart(2,'0');$('timeText').textContent=`${m}:${s}`;$('timer').classList.toggle('warn',timeLeft<=120);if(timeLeft<=0){clearInterval(timerId);finish(true)}}
+  function renderQuestion(){
+    const q=bank[order[current]],chosen=answers[order[current]];
+    $('unitLabel').textContent=`الوحدة ${['الأولى','الثانية','الثالثة','الرابعة','الخامسة','السادسة','السابعة','الثامنة'][q.u]} · ${units[q.u]}`;
+    $('qNum').textContent=String(current+1).padStart(2,'0');$('questionText').textContent=q.q;
+    const choices=q.a.map((label,index)=>({label,index}));
+    // Keep the authored option order stable within a question; the question order itself is randomized.
+    $('answers').innerHTML='';
+    choices.forEach(({label,index})=>{const b=document.createElement('button');b.type='button';b.className='answer'+(chosen===index?' selected':'');b.setAttribute('aria-pressed',chosen===index?'true':'false');
+      const k=document.createElement('span');k.className='choice-key';k.textContent=keys[index];const t=document.createElement('span');t.className='answer-text';t.textContent=label;b.append(k,t);b.addEventListener('click',()=>{if(finished)return;answers[order[current]]=index;renderQuestion();renderGrid();updateCounts()});$('answers').appendChild(b)});
+    $('prevBtn').disabled=current===0;$('nextBtn').textContent=current===order.length-1?'مراجعة التسليم ←':'التالي ←';
+    $('progressFill').style.width=`${Object.keys(answers).length/order.length*100}%`;
+  }
+  function renderGrid(){const grid=$('qGrid');grid.innerHTML='';order.forEach((id,i)=>{const b=document.createElement('button');b.className='q-jump'+(i===current?' current':'')+(answers[id]!==undefined?' done':'');b.textContent=i+1;b.setAttribute('aria-label',`الانتقال إلى السؤال ${i+1}`);b.addEventListener('click',()=>{current=i;renderQuestion();renderGrid()});grid.appendChild(b)})}
+  function updateCounts(){const n=Object.keys(answers).length;$('answeredCount').textContent=`${n} من 24 تمت الإجابة`;$('sideDone').textContent=`${n} / 24`;$('progressFill').style.width=`${n/24*100}%`}
+  function askSubmit(){const missing=24-Object.keys(answers).length;$('confirmText').textContent=missing?`باقي ${missing} ${missing===1?'سؤال':'أسئلة'} بدون إجابة. بعد التسليم ما تقدر تغيّر إجاباتك.`:'أجبت عن كل الأسئلة. بمجرد التسليم ستظهر النتيجة والتصحيح.';$('confirmModal').classList.remove('hidden')}
+  function finish(auto=false){if(finished)return;finished=true;clearInterval(timerId);$('confirmModal').classList.add('hidden');const elapsed=Math.max(0,1080-timeLeft);const correct=order.filter(id=>answers[id]===bank[id].c).length;const score=Math.round(correct/24*100);showResults(correct,score,elapsed,auto);}
+  function showResults(correct,score,elapsed,auto){
+    $('exam').classList.add('hidden');$('results').classList.remove('hidden');
+    const name=player?`${player}، `:'';let grade,msg;if(score>=90){grade='ممتاز';msg='واضح أنك فاهم الفكرة من جذورها. حافظ على هذا المستوى.'}else if(score>=80){grade='جيد جدًا';msg='مستواك قوي، وباقي لك بعض التفاصيل لتتقن المقرر.'}else if(score>=70){grade='جيد';msg='عندك أساس جيد. راجع الأسئلة التي أخطأت فيها وبتتحسن.'}else if(score>=60){grade='مقبول';msg='أنت قريب من الفهم المتماسك؛ ركّز على الوحدات الأقل نتيجة.'}else{grade='يحتاج مراجعة';msg='اعتبرها جولة تشخيصية. راجع التفسيرات ثم أعد التحدي.'}
+    $('resultTitle').textContent=`${name}${grade === 'ممتاز'?'نتيجة تليق برائد.':`نتيجتك: ${grade}.`}`;$('resultDesc').textContent=`${msg}${auto?' انتهى الوقت وتم تسليم الاختبار تلقائيًا.':''}`;
+    $('scoreNumber').textContent=score;$('scoreRing').style.setProperty('--score',`${score*3.6}deg`);$('correctStat').textContent=`${correct} / 24`;$('timeStat').textContent=`${String(Math.floor(elapsed/60)).padStart(2,'0')}:${String(elapsed%60).padStart(2,'0')}`;$('gradeStat').textContent=grade;
+    const ur=$('unitResults');ur.innerHTML='';units.forEach((u,i)=>{const ids=order.filter(id=>bank[id].u===i);const hit=ids.filter(id=>answers[id]===bank[id].c).length;const card=document.createElement('div');card.className='unit-result';const label=document.createElement('span');label.textContent=`الوحدة ${i+1}`;const strong=document.createElement('strong');strong.textContent=`${hit} / ${ids.length}`;const desc=document.createElement('span');desc.textContent=u;card.append(label,strong,desc);ur.appendChild(card)});
+    const list=$('reviewList');list.innerHTML='';order.forEach((id,i)=>{const q=bank[id],ok=answers[id]===q.c;const item=document.createElement('article');item.className='review';const top=document.createElement('div');top.className='review-top';const h=document.createElement('h4');h.textContent=`${i+1}. ${q.q}`;const tag=document.createElement('span');tag.className='review-tag '+(ok?'correct':'wrong');tag.textContent=ok?'إجابة صحيحة':'إجابة غير صحيحة';top.append(h,tag);const user=document.createElement('p');user.innerHTML='<b>إجابتك:</b> ';user.append(document.createTextNode(answers[id]===undefined?'لم تجب':q.a[answers[id]]));const right=document.createElement('p');right.innerHTML='<b>الإجابة الصحيحة:</b> ';right.append(document.createTextNode(q.a[q.c]));const why=document.createElement('p');why.innerHTML='<b>التوضيح:</b> ';why.append(document.createTextNode(q.e));const source=document.createElement('p');source.style.color='#788f98';source.textContent=`مرجع المقرر: صفحة ${q.p}`;item.append(top,user,right,why,source);list.appendChild(item)});
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+  $('startBtn').addEventListener('click',start);$('playerName').addEventListener('keydown',e=>{if(e.key==='Enter')start()});
+  $('inviteBtn').addEventListener('click',async()=>{if(location.protocol==='file:'){toast('بعد نشر الموقع برابط عام تقدر تشارك التحدّي مع أصحابك.');return}try{if(navigator.share){await navigator.share({title:'تحدّي رِيادة',text:'اختبر عقليتك الريادية في 24 سؤالًا من مقرر رياد 101.',url:location.href})}else if(navigator.clipboard){await navigator.clipboard.writeText(location.href);toast('تم نسخ رابط التحدّي.')}else toast('انسخ رابط الصفحة من شريط العنوان.')}catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة من هذا المتصفح.')}});
+  $('prevBtn').addEventListener('click',()=>{if(current>0){current--;renderQuestion();renderGrid()}});
+  $('nextBtn').addEventListener('click',()=>{if(current<23){current++;renderQuestion();renderGrid()}else askSubmit()});
+  $('clearBtn').addEventListener('click',()=>{delete answers[order[current]];renderQuestion();renderGrid();updateCounts()});
+  $('submitBtn').addEventListener('click',askSubmit);$('cancelSubmit').addEventListener('click',()=>$('confirmModal').classList.add('hidden'));$('confirmSubmit').addEventListener('click',()=>finish(false));
+  $('retryBtn').addEventListener('click',()=>{ $('results').classList.add('hidden');$('landing').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'}) });
+  $('printBtn').addEventListener('click',()=>window.print());
+  $('shareBtn').addEventListener('click',async()=>{const score=$('scoreNumber').textContent;const name=player?`${player} `:'';const text=`${name}حصلت على ${score}/100 في اختبار رِيادة – أساسيات ريادة الأعمال (رياد 101). تقدر تتحدى نفسك بعد!`;
+    try{if(navigator.share){await navigator.share({title:'نتيجتي في اختبار رِيادة',text,url:location.protocol==='file:'?'':location.href})}else if(navigator.clipboard){await navigator.clipboard.writeText(text+(location.protocol==='file:'?'':`\n${location.href}`));toast('تم نسخ نتيجتك. أرسلها لأصحابك!')}else{toast('ميزة المشاركة غير متاحة في هذا المتصفح.')}}catch(e){if(e.name!=='AbortError')toast('تعذرت المشاركة من هذا المتصفح.')}});
+  document.addEventListener('keydown',e=>{if($('exam').classList.contains('hidden')||finished)return;if(['1','2','3','4'].includes(e.key)){const index=Number(e.key)-1;answers[order[current]]=index;renderQuestion();renderGrid();updateCounts()}else if(e.key==='ArrowLeft'&&current<23){current++;renderQuestion();renderGrid()}else if(e.key==='ArrowRight'&&current>0){current--;renderQuestion();renderGrid()}});
+})();
+</script>
+</body>
+</html>
